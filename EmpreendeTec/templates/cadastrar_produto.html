@@ -1,0 +1,400 @@
+{% extends "base.html" %}
+
+
+{% block titulo %}
+Cadastrar Produto - EmpreendeTec
+{% endblock %}
+
+
+
+
+{% block conteudo %}
+
+
+
+<div class="container">
+
+
+
+<div class="row justify-content-center">
+
+
+
+<div class="col-md-8">
+
+
+
+
+
+<div class="card shadow cadastrar-card">
+
+
+
+<div class="card-body p-5">
+
+
+
+
+
+
+<div class="text-center mb-4">
+
+
+<i class="bi bi-plus-circle-fill cadastro-icon"></i>
+
+
+
+<h2>
+
+Novo anúncio
+
+</h2>
+
+
+
+<p class="text-muted">
+
+Divulgue seu produto para outros alunos.
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<form method="POST" enctype="multipart/form-data">
+
+
+
+
+
+
+
+<div class="mb-3">
+
+
+<label class="form-label">
+
+Nome do produto
+
+</label>
+
+
+
+<input
+
+type="text"
+
+name="nome"
+
+class="form-control"
+
+placeholder="Ex: Brigadeiro gourmet"
+
+required>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="mb-3">
+
+
+<label class="form-label">
+
+Categoria
+
+</label>
+
+
+
+<select
+
+name="categoria"
+
+class="form-select"
+
+required>
+
+
+
+<option value="">
+
+Selecione uma categoria
+
+</option>
+
+
+<option value="Doces">
+
+🍫 Doces
+
+</option>
+
+
+
+<option value="Bebidas">
+
+🥤 Bebidas
+
+</option>
+
+
+
+
+<option value="Artesanato">
+
+🎨 Artesanato
+
+</option>
+
+
+
+
+<option value="Serviços">
+
+💻 Serviços
+
+</option>
+
+
+
+</select>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="mb-3">
+
+
+<label class="form-label">
+
+Imagem do produto
+
+</label>
+
+
+
+<input
+
+type="file"
+
+name="imagem"
+
+class="form-control"
+
+accept="image/*"
+
+>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="mb-3">
+
+
+<label class="form-label">
+
+Descrição
+
+</label>
+
+
+
+<textarea
+
+name="descricao"
+
+class="form-control"
+
+rows="5"
+
+placeholder="Explique detalhes do produto..."
+
+required></textarea>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="row">
+
+
+
+
+
+<div class="col-md-6 mb-3">
+
+
+<label class="form-label">
+
+Preço
+
+</label>
+
+
+
+<div class="input-group">
+
+
+<span class="input-group-text">
+
+R$
+
+</span>
+
+
+
+<input
+
+type="text"
+
+name="preco"
+
+class="form-control"
+
+placeholder="10,00"
+
+required>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="col-md-6 mb-3">
+
+
+<label class="form-label">
+
+Quantidade disponível
+
+</label>
+
+
+
+<input
+
+type="number"
+
+name="quantidade"
+
+class="form-control"
+
+min="1"
+
+required>
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<button
+
+class="btn btn-primary btn-lg w-100">
+
+
+<i class="bi bi-megaphone"></i>
+
+
+Publicar anúncio
+
+
+</button>
+
+
+
+
+
+
+</form>
+
+
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+{% endblock %}

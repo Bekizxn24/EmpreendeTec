@@ -1,0 +1,421 @@
+{% extends "base.html" %}
+
+
+{% block titulo %}
+Produtos - EmpreendeTec
+{% endblock %}
+
+
+
+{% block conteudo %}
+
+
+
+<div class="container">
+
+
+
+<!-- TÍTULO -->
+
+
+<div class="text-center mb-5">
+
+
+<h1>
+
+🛒 Produtos disponíveis
+
+</h1>
+
+
+<p class="text-muted">
+
+Encontre produtos vendidos pelos alunos da escola.
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- PESQUISA -->
+
+
+<div class="card shadow-sm mb-5">
+
+
+<div class="card-body">
+
+
+<form method="GET" class="row g-3">
+
+
+
+<div class="col-md-8">
+
+
+<div class="input-group">
+
+
+<span class="input-group-text">
+
+<i class="bi bi-search"></i>
+
+</span>
+
+
+
+<input
+
+type="text"
+
+name="pesquisa"
+
+class="form-control"
+
+placeholder="Pesquisar produto..."
+
+>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="col-md-3">
+
+
+<select
+
+name="categoria"
+
+class="form-select">
+
+
+<option value="">
+
+Todas as categorias
+
+</option>
+
+
+<option value="Doces">
+
+🍫 Doces
+
+</option>
+
+
+<option value="Bebidas">
+
+🥤 Bebidas
+
+</option>
+
+
+<option value="Artesanato">
+
+🎨 Artesanato
+
+</option>
+
+
+<option value="Serviços">
+
+💻 Serviços
+
+</option>
+
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+
+<div class="col-md-1">
+
+
+<button class="btn btn-primary w-100">
+
+
+<i class="bi bi-search"></i>
+
+
+</button>
+
+
+</div>
+
+
+
+</form>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<!-- PRODUTOS -->
+
+
+<div class="row g-4">
+
+
+
+
+
+
+{% if produtos %}
+
+
+
+
+
+
+{% for produto in produtos %}
+
+
+
+
+
+
+<div class="col-md-4">
+
+
+
+
+
+<div class="card shadow produto-card h-100">
+
+
+
+
+
+
+<img
+
+src="{{ url_for('static', filename='uploads/' + produto.imagem) }}"
+
+class="card-img-top produto-img"
+
+alt="{{ produto.nome }}"
+
+>
+
+
+
+
+
+
+<div class="card-body">
+
+
+
+
+
+
+<h4>
+
+{{ produto.nome }}
+
+</h4>
+
+
+
+
+
+<span class="badge bg-primary">
+
+{{ produto.categoria }}
+
+</span>
+
+
+
+
+
+
+
+<p class="mt-3 text-muted">
+
+{{ produto.descricao[:100] }}
+
+{% if produto.descricao|length > 100 %}
+
+...
+
+{% endif %}
+
+</p>
+
+
+
+
+
+
+
+
+<h3 class="text-success">
+
+R$ {{ produto.preco }}
+
+</h3>
+
+
+
+
+
+
+
+<p>
+
+<i class="bi bi-person"></i>
+
+{{ produto.nome_vendedor }}
+
+</p>
+
+
+
+
+
+
+
+<p>
+
+<i class="bi bi-people"></i>
+
+{{ produto.turma }}
+
+</p>
+
+
+
+
+
+
+
+<a 
+
+href="/produto/{{ produto.id }}"
+
+class="btn btn-dark w-100">
+
+
+Ver detalhes
+
+
+</a>
+
+
+
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+{% endfor %}
+
+
+
+
+
+
+
+{% else %}
+
+
+
+
+
+
+<div class="text-center">
+
+
+<i class="bi bi-search fs-1"></i>
+
+
+<h3>
+
+Nenhum produto encontrado.
+
+</h3>
+
+
+<p>
+
+Tente pesquisar outro produto.
+
+</p>
+
+
+</div>
+
+
+
+
+
+
+{% endif %}
+
+
+
+
+
+
+</div>
+
+
+
+
+
+</div>
+
+
+
+{% endblock %}

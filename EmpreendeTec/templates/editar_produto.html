@@ -1,0 +1,395 @@
+{% extends "base.html" %}
+
+
+{% block titulo %}
+Editar Produto - EmpreendeTec
+{% endblock %}
+
+
+
+
+{% block conteudo %}
+
+
+
+<div class="container">
+
+
+
+<div class="row justify-content-center">
+
+
+
+<div class="col-md-8">
+
+
+
+
+
+
+<div class="card shadow">
+
+
+
+<div class="card-body p-5">
+
+
+
+
+
+<div class="text-center mb-4">
+
+
+<i class="bi bi-pencil-square fs-1 text-primary"></i>
+
+
+
+<h2>
+
+Editar anúncio
+
+</h2>
+
+
+
+<p class="text-muted">
+
+Atualize as informações do seu produto.
+
+</p>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<form method="POST">
+
+
+
+
+
+
+
+<div class="mb-3">
+
+
+<label class="form-label">
+
+Nome do produto
+
+</label>
+
+
+<input
+
+type="text"
+
+name="nome"
+
+class="form-control"
+
+value="{{ produto.nome }}"
+
+required>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="mb-3">
+
+
+<label class="form-label">
+
+Categoria
+
+</label>
+
+
+
+<select
+
+name="categoria"
+
+class="form-select"
+
+required>
+
+
+
+<option value="Doces"
+
+{% if produto.categoria == "Doces" %}
+
+selected
+
+{% endif %}
+
+>
+
+🍫 Doces
+
+</option>
+
+
+
+
+
+<option value="Bebidas"
+
+{% if produto.categoria == "Bebidas" %}
+
+selected
+
+{% endif %}
+
+>
+
+🥤 Bebidas
+
+</option>
+
+
+
+
+
+<option value="Artesanato"
+
+{% if produto.categoria == "Artesanato" %}
+
+selected
+
+{% endif %}
+
+>
+
+🎨 Artesanato
+
+</option>
+
+
+
+
+
+<option value="Serviços"
+
+{% if produto.categoria == "Serviços" %}
+
+selected
+
+{% endif %}
+
+>
+
+💻 Serviços
+
+</option>
+
+
+
+
+</select>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="mb-3">
+
+
+<label class="form-label">
+
+Descrição
+
+</label>
+
+
+
+<textarea
+
+name="descricao"
+
+class="form-control"
+
+rows="5"
+
+required>{{ produto.descricao }}</textarea>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="row">
+
+
+
+
+
+<div class="col-md-6">
+
+
+<label class="form-label">
+
+Preço
+
+</label>
+
+
+
+<input
+
+type="text"
+
+name="preco"
+
+class="form-control"
+
+value="{{ produto.preco }}"
+
+required>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="col-md-6">
+
+
+<label class="form-label">
+
+Quantidade
+
+</label>
+
+
+
+<input
+
+type="number"
+
+name="quantidade"
+
+class="form-control"
+
+value="{{ produto.quantidade }}"
+
+required>
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<button
+
+class="btn btn-primary btn-lg w-100 mt-4">
+
+
+<i class="bi bi-save"></i>
+
+
+Salvar alterações
+
+
+</button>
+
+
+
+
+
+<a
+
+href="/painel"
+
+class="btn btn-outline-secondary w-100 mt-2">
+
+
+Cancelar
+
+
+</a>
+
+
+
+
+
+
+
+
+</form>
+
+
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+</div>
+
+
+
+{% endblock %}
