@@ -1,0 +1,46 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<section class="section">
+    <div class="section-header">
+        <h2>Produtos</h2>
+        <form class="search-form" method="get" action="{{ url_for('produtos') }}">
+            <input type="text" name="q" placeholder="Buscar nome ou descrição" value="{{ filters.q }}">
+            <select name="categoria">
+                <option value="">Todas as categorias</option>
+                {% for category in categories %}
+                    <option value="{{ category }}" {% if filters.categoria == category %}selected{% endif %}>{{ category }}</option>
+                {% endfor %}
+            </select>
+            <input type="text" name="min_price" placeholder="Preço mínimo" value="{{ filters.min_price }}">
+            <input type="text" name="max_price" placeholder="Preço máximo" value="{{ filters.max_price }}">
+            <button class="btn btn-primary" type="submit">Filtrar</button>
+        </form>
+    </div>
+    <div class="grid cards-grid">
+        {% if products %}
+            {% for product in products %}
+                <article class="card produto-card">
+                    <div class="card-image">
+                        {% if product.imagem %}
+                            <img src="{{ url_for('uploaded_file', filename=product.imagem) }}" alt="{{ product.nome }}" class="produto-img">
+                        {% else %}
+                            <div class="placeholder-img">Sem imagem</div>
+                        {% endif %}
+                    </div>
+                    <div class="card-body">
+                        <span class="tag">{{ product.categoria }}</span>
+                        <h3>{{ product.nome }}</h3>
+                        <p>{{ product.descricao[:100] }}{% if product.descricao|length > 100 %}...{% endif %}</p>
+                        <div class="card-footer">
+                            <strong>R$ {{ '%.2f' | format(product.preco) }}</strong>
+                            <a class="btn btn-sm" href="{{ url_for('produto', produto_id=product.id) }}">Detalhes</a>
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        {% else %}
+            <p>Nenhum produto encontrado.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

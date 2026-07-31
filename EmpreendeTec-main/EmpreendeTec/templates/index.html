@@ -1,0 +1,201 @@
+﻿{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+    <div class="container">
+
+        <div class="hero-content">
+
+            <h1>EmpreendeTec</h1>
+
+            <p>
+                O marketplace da sua escola.
+                Divulgue seus produtos, encontre novos clientes
+                e fortaleça o empreendedorismo estudantil.
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="{{ url_for('produtos') }}" class="btn btn-primary">
+                    🛍 Ver Produtos
+                </a>
+
+                {% if not session.user_id %}
+                <a href="{{ url_for('cadastro') }}" class="btn btn-outline">
+                    Criar Conta
+                </a>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= PRODUTOS ================= -->
+
+<section class="section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+            Produtos em destaque
+        </h2>
+
+        <p class="section-subtitle">
+            Veja os anúncios mais recentes publicados pelos alunos.
+        </p>
+
+        <div class="cards-grid">
+
+            {% for product in featured %}
+
+            <article class="card">
+
+                <div class="card-image">
+
+                    {% if product.imagem %}
+
+                    <img
+                        src="{{ url_for('uploaded_file', filename=product.imagem) }}"
+                        alt="{{ product.nome }}">
+
+                    {% else %}
+
+                    <img src="https://placehold.co/500x500/F4F6FB/AAAAAA?text=Sem+Imagem">
+
+                    {% endif %}
+
+                </div>
+
+                <div class="card-body">
+
+                    <span class="tag">
+                        {{ product.categoria }}
+                    </span>
+
+                    <h3>{{ product.nome }}</h3>
+
+                    <p>
+
+                        {{ product.descricao[:90] }}...
+
+                    </p>
+
+                    <div class="card-footer">
+
+                        <div>
+
+                            <div class="price">
+
+                                R$ {{ "%.2f"|format(product.preco) }}
+
+                            </div>
+
+                        </div>
+
+                        <a
+                            href="{{ url_for('produto', produto_id=product.id) }}"
+                            class="btn btn-primary btn-sm">
+
+                            Ver anúncio
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= CATEGORIAS ================= -->
+
+<section class="section">
+
+    <div class="container">
+
+        <h2 class="section-title">
+
+            Categorias
+
+        </h2>
+
+        <p class="section-subtitle">
+
+            Explore os produtos por categoria.
+
+        </p>
+
+        <div class="category-grid">
+
+            {% for category in categories %}
+
+            <div class="category-card">
+
+                <h3>{{ category }}</h3>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= CHAMADA FINAL ================= -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="hero" style="padding:80px;">
+
+            <div class="hero-content">
+
+                <h2 style="font-size:3rem;">
+                    Quer vender na escola?
+                </h2>
+
+                <p>
+
+                    Cadastre sua loja gratuitamente,
+                    publique seus produtos e alcance todos
+                    os alunos da instituição.
+
+                </p>
+
+                {% if not session.user_id %}
+
+                <a href="{{ url_for('cadastro') }}" class="btn btn-outline">
+
+                    Quero vender
+
+                </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

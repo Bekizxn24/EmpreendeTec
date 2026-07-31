@@ -1,0 +1,26 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<section class="dashboard">
+    <h2>Bem-vindo, {{ user.nome }}</h2>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h3>Total de anúncios</h3>
+            <p>{{ total_ads }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Visualizações</h3>
+            <p>{{ total_views }}</p>
+        </div>
+        <div class="stat-card">
+            <h3>Produtos esgotados</h3>
+            <p>{{ sold }}</p>
+        </div>
+    </div>
+    <div class="panel-actions">
+        <a class="btn btn-primary" href="{{ url_for('novo_produto') }}">➕ Novo anúncio</a>
+        <a class="btn btn-secondary" href="{{ url_for('meus_produtos') }}">📋 Meus anúncios</a>
+        <a class="btn btn-secondary" href="{{ url_for('perfil') }}">👤 Editar perfil</a>
+        <a class="btn btn-danger" href="{{ url_for('logout') }}">🚪 Sair</a>
+    </div>
+</section>
+{% endblock %}

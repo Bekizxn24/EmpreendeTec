@@ -1,0 +1,16 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<section class="form-page">
+    <div class="form-card">
+        <h2>Login</h2>
+        <form method="post">
+            <label>Usuário</label>
+            <input type="text" name="usuario" placeholder="Digite o usuário" required>
+            <label>Senha</label>
+            <input type="password" name="senha" placeholder="Digite a senha" required>
+            <button class="btn btn-primary" type="submit">Entrar</button>
+        </form>
+        <p>Não tem conta? <a href="{{ url_for('cadastro') }}">Cadastre-se</a></p>
+    </div>
+</section>
+{% endblock %}

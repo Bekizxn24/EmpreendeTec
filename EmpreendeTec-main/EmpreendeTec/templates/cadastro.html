@@ -1,0 +1,30 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<section class="form-page">
+    <div class="form-card">
+        <h2>Cadastro de vendedor</h2>
+        <form method="post" enctype="multipart/form-data">
+            <label>Nome completo</label>
+            <input type="text" name="nome" required>
+            <label>Turma</label>
+            <input type="text" name="turma" required>
+            <label>E-mail escolar</label>
+            <input type="email" name="email" required>
+            <label>WhatsApp</label>
+            <input type="text" name="telefone" required>
+            <label>Nome da loja (opcional)</label>
+            <input type="text" name="loja">
+            <label>Foto de perfil (opcional)</label>
+            <input type="file" name="foto" accept="image/*">
+            <label>Usuário</label>
+            <input type="text" name="usuario" required>
+            <label>Senha</label>
+            <input type="password" name="senha" required>
+            <label>Confirmar senha</label>
+            <input type="password" name="confirmar_senha" required>
+            <button class="btn btn-primary" type="submit">Cadastrar</button>
+        </form>
+        <p>Já tem conta? <a href="{{ url_for('login') }}">Entre aqui</a></p>
+    </div>
+</section>
+{% endblock %}

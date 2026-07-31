@@ -1,0 +1,38 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<section class="section">
+    <div class="section-header">
+        <h2>Meus anúncios</h2>
+        <a class="btn btn-primary" href="{{ url_for('novo_produto') }}">Criar novo anúncio</a>
+    </div>
+    <div class="grid cards-grid">
+        {% if products %}
+            {% for product in products %}
+                <article class="card produto-card">
+                    <div class="card-image">
+                        {% if product.imagem %}
+                            <img src="{{ url_for('uploaded_file', filename=product.imagem) }}" alt="{{ product.nome }}" class="produto-img">
+                        {% else %}
+                            <div class="placeholder-img">Sem imagem</div>
+                        {% endif %}
+                    </div>
+                    <div class="card-body">
+                        <span class="tag">{{ product.status }}</span>
+                        <h3>{{ product.nome }}</h3>
+                        <p>{{ product.categoria }}</p>
+                        <p>R$ {{ '%.2f' | format(product.preco) }}</p>
+                        <div class="product-actions">
+                            <a class="btn btn-sm" href="{{ url_for('editar', produto_id=product.id) }}">Editar</a>
+                            <form method="post" action="{{ url_for('excluir', produto_id=product.id) }}" onsubmit="return confirmarExclusao()">
+                                <button class="btn btn-danger btn-sm" type="submit">Excluir</button>
+                            </form>
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        {% else %}
+            <p>Você ainda não tem anúncios publicados.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

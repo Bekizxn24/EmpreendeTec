@@ -1,0 +1,8 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<section class="section notfound-section">
+    <h2>Página não encontrada</h2>
+    <p>Desculpe, a página que você tentou acessar não existe.</p>
+    <a class="btn btn-primary" href="{{ url_for('index') }}">Voltar para a home</a>
+</section>
+{% endblock %}

@@ -1,0 +1,29 @@
+﻿{% extends 'base.html' %}
+{% block content %}
+<section class="form-page">
+    <div class="form-card">
+        <h2>Editar anúncio</h2>
+        <form method="post" enctype="multipart/form-data">
+            <label>Nome do produto</label>
+            <input type="text" name="nome" value="{{ product.nome }}" required>
+            <label>Categoria</label>
+            <input type="text" name="categoria" value="{{ product.categoria }}" required>
+            <label>Descrição</label>
+            <textarea name="descricao" rows="5" required>{{ product.descricao }}</textarea>
+            <label>Preço</label>
+            <input type="text" name="preco" value="{{ product.preco }}" required>
+            <label>Quantidade disponível</label>
+            <input type="number" name="quantidade" min="0" value="{{ product.quantidade }}" required>
+            <label>Forma de pagamento</label>
+            <input type="text" name="pagamento" value="{{ product.pagamento }}" required>
+            <label>Local de entrega</label>
+            <input type="text" name="local_entrega" value="{{ product.local_entrega }}" required>
+            <label>WhatsApp</label>
+            <input type="text" name="whatsapp" value="{{ product.whatsapp }}" required>
+            <label>Imagem do produto (substitui a atual)</label>
+            <input type="file" name="imagem" accept="image/*">
+            <button class="btn btn-primary" type="submit">Salvar alterações</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
