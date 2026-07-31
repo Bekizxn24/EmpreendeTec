@@ -1,0 +1,34 @@
+[
+    {
+        "id": 1,
+        "usuario_id": 3,
+        "nome": "Cola pra prova",
+        "categoria": "Produto virtual",
+        "descricao": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+        "preco": 10.0,
+        "quantidade": 1,
+        "pagamento": "Pix",
+        "local_entrega": "Senac zn",
+        "whatsapp": "84996043966",
+        "imagem": "1_WhatsApp_Image_2026-07-29_at_15.03.03_1.jpeg",
+        "views": 3,
+        "created_at": "31/07/2026",
+        "status": "Disponível"
+    },
+    {
+        "id": 2,
+        "usuario_id": 4,
+        "nome": "Paciência",
+        "categoria": "Saúde",
+        "descricao": "Compre para ser um aluno melhor",
+        "preco": 1000000000000.0,
+        "quantidade": 1,
+        "pagamento": "Pix",
+        "local_entrega": "Senac",
+        "whatsapp": "888888888",
+        "imagem": "",
+        "views": 2,
+        "created_at": "31/07/2026",
+        "status": "Disponível"
+    }
+]

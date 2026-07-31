@@ -1,293 +1,35 @@
-{% extends "base.html" %}
-
-
-{% block titulo %}
-{{ produto.nome }} - EmpreendeTec
-{% endblock %}
-
-
-
-
-{% block conteudo %}
-
-
-
-<div class="container">
-
-
-
-<div class="row justify-content-center">
-
-
-
-<div class="col-md-10">
-
-
-
-
-
-<div class="card shadow-lg produto-detalhe">
-
-
-
-
-
-
-<div class="row g-0">
-
-
-
-
-
-<!-- IMAGEM -->
-
-
-<div class="col-md-6">
-
-
-
-<img
-
-src="{{ url_for('static', filename='uploads/' + produto.imagem) }}"
-
-class="img-fluid produto-detalhe-img"
-
-alt="{{ produto.nome }}"
-
->
-
-
-
-
-</div>
-
-
-
-
-
-
-
-<!-- INFORMAÇÕES -->
-
-
-<div class="col-md-6">
-
-
-
-<div class="card-body p-4">
-
-
-
-
-
-<span class="badge bg-primary mb-3">
-
-{{ produto.categoria }}
-
-</span>
-
-
-
-
-
-
-<h1>
-
-{{ produto.nome }}
-
-</h1>
-
-
-
-
-
-
-<h2 class="text-success mt-3">
-
-R$ {{ produto.preco }}
-
-</h2>
-
-
-
-
-
-
-
-<hr>
-
-
-
-
-
-
-<h5>
-
-Descrição:
-
-</h5>
-
-
-<p>
-
-{{ produto.descricao }}
-
-</p>
-
-
-
-
-
-
-
-
-<div class="info-vendedor mt-4">
-
-
-
-<h5>
-
-👤 Informações do vendedor
-
-</h5>
-
-
-
-<p>
-
-<strong>
-
-Nome:
-
-</strong>
-
-{{ produto.nome_vendedor }}
-
-</p>
-
-
-
-
-<p>
-
-<strong>
-
-Turma:
-
-</strong>
-
-{{ produto.turma }}
-
-</p>
-
-
-
-
-
-<p>
-
-<strong>
-
-Quantidade disponível:
-
-</strong>
-
-{{ produto.quantidade }}
-
-</p>
-
-
-
-
-
-<p>
-
-<strong>
-
-Publicado em:
-
-</strong>
-
-{{ produto.data }}
-
-</p>
-
-
-
-<p>
-
-<strong>
-
-Visualizações:
-
-</strong>
-
-{{ produto.visualizacoes }}
-
-</p>
-
-
-
-
-</div>
-
-
-
-
-
-
-
-
-
-<a
-
-href="https://wa.me/55{{ produto.telefone }}"
-
-target="_blank"
-
-class="btn btn-success btn-lg w-100 mt-3">
-
-
-<i class="bi bi-whatsapp"></i>
-
-Entrar em contato
-
-
-</a>
-
-
-
-
-
-
-</div>
-
-
-
-</div>
-
-
-
-
-
-
-
-</div>
-
-
-
-</div>
-
-
-
-
-</div>
-
-
-
-
-</div>
-
-
-
+﻿{% extends 'base.html' %}
+{% block content %}
+<section class="product-detail">
+    <div class="product-detail-grid">
+        <div class="product-image-panel">
+            {% if product.imagem %}
+                <img src="{{ url_for('uploaded_file', filename=product.imagem) }}" alt="{{ product.nome }}" class="detail-img">
+            {% else %}
+                <div class="placeholder-img detail-placeholder">Sem imagem</div>
+            {% endif %}
+        </div>
+        <div class="product-info-panel">
+            <span class="badge {{ 'available' if product.status == 'Disponível' else 'soldout' }}">{{ product.status }}</span>
+            <h2>{{ product.nome }}</h2>
+            <p class="subtitle">{{ product.categoria }} • Publicado em {{ product.created_at }}</p>
+            <p>{{ product.descricao }}</p>
+            <div class="product-meta">
+                <div><strong>Preço:</strong> R$ {{ '%.2f' | format(product.preco) }}</div>
+                <div><strong>Quantidade:</strong> {{ product.quantidade }}</div>
+                <div><strong>Pagamento:</strong> {{ product.pagamento }}</div>
+                <div><strong>Entrega:</strong> {{ product.local_entrega }}</div>
+                <div><strong>Visualizações:</strong> {{ product.views }}</div>
+            </div>
+            <div class="seller-card">
+                <h3>Vendedor</h3>
+                <p>{{ seller.nome if seller else 'Vendedor não encontrado' }}</p>
+                {% if seller and seller.loja %}
+                    <p>Loja: {{ seller.loja }}</p>
+                {% endif %}
+                <a class="btn btn-primary" href="https://wa.me/55{{ product.whatsapp }}" target="_blank">Comprar pelo WhatsApp</a>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}

@@ -1,332 +1,48 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-
+﻿<!doctype html>
+<html lang="pt-BR">
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>
-        {% block titulo %}
-        EmpreendeTec
-        {% endblock %}
-    </title>
-
-
-    <!-- Bootstrap -->
-
-    <link 
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" 
-    rel="stylesheet">
-
-
-    <!-- Ícones -->
-
-    <link 
-    rel="stylesheet" 
-    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-
-
-    <!-- CSS próprio -->
-
-    <link rel="stylesheet" 
-    href="{{ url_for('static', filename='css/style.css') }}">
-
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EmpreendeTec</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-
-
 <body>
-
-
-<!-- NAVBAR -->
-
-<nav class="navbar navbar-expand-lg navbar-dark">
-
-<div class="container">
-
-
-<a class="navbar-brand fw-bold" href="/">
-
-<i class="bi bi-shop"></i>
-
-EmpreendeTec
-
-</a>
-
-
-
-<button 
-class="navbar-toggler" 
-type="button" 
-data-bs-toggle="collapse" 
-data-bs-target="#menu">
-
-
-<span class="navbar-toggler-icon"></span>
-
-
-</button>
-
-
-
-
-<div class="collapse navbar-collapse" id="menu">
-
-
-<ul class="navbar-nav ms-auto">
-
-
-
-<li class="nav-item">
-
-<a class="nav-link" href="/">
-
-<i class="bi bi-house"></i>
-
-Início
-
-</a>
-
-</li>
-
-
-
-
-<li class="nav-item">
-
-<a class="nav-link" href="/produtos">
-
-<i class="bi bi-bag"></i>
-
-Produtos
-
-</a>
-
-</li>
-
-
-
-
-{% if session.get('usuario') %}
-
-
-
-<li class="nav-item">
-
-<a class="nav-link" href="/painel">
-
-<i class="bi bi-speedometer2"></i>
-
-Painel
-
-</a>
-
-</li>
-
-
-
-<li class="nav-item">
-
-<a class="nav-link text-warning" href="/logout">
-
-<i class="bi bi-box-arrow-right"></i>
-
-Sair
-
-</a>
-
-</li>
-
-
-
-{% else %}
-
-
-
-<li class="nav-item">
-
-<a class="nav-link" href="/login">
-
-<i class="bi bi-person"></i>
-
-Entrar
-
-</a>
-
-</li>
-
-
-
-
-<li class="nav-item">
-
-<a class="nav-link" href="/cadastro">
-
-<i class="bi bi-person-plus"></i>
-
-Cadastrar
-
-</a>
-
-</li>
-
-
-
-{% endif %}
-
-
-
-
-<li class="nav-item">
-
-<a class="nav-link" href="/sobre">
-
-<i class="bi bi-info-circle"></i>
-
-Sobre
-
-</a>
-
-</li>
-
-
-
-</ul>
-
-
-</div>
-
-</div>
-
-
-</nav>
-
-
-
-
-
-<!-- MENSAGENS -->
-
-<div class="container mt-3">
-
-
-{% with mensagens = get_flashed_messages(with_categories=true) %}
-
-
-{% if mensagens %}
-
-
-
-{% for categoria, mensagem in mensagens %}
-
-
-<div class="alert alert-{{categoria}} alert-dismissible fade show">
-
-
-{{ mensagem }}
-
-
-<button 
-type="button" 
-class="btn-close" 
-data-bs-dismiss="alert">
-</button>
-
-
-</div>
-
-
-
-{% endfor %}
-
-
-
-{% endif %}
-
-
-{% endwith %}
-
-
-
-</div>
-
-
-
-
-
-<!-- CONTEÚDO -->
-
-<main class="container py-4">
-
-
-{% block conteudo %}
-
-
-
-{% endblock %}
-
-
-
-</main>
-
-
-
-
-
-
-<!-- FOOTER -->
-
-
-<footer>
-
-
-<div class="container text-center">
-
-
-<h5>
-💼 EmpreendeTec
-</h5>
-
-
-<p>
-Conectando alunos empreendedores dentro da escola.
-</p>
-
-
-<p>
-© 2026 - Todos os direitos reservados
-</p>
-
-
-
-</div>
-
-
-</footer>
-
-
-
-
-
-
-
-<!-- Bootstrap JS -->
-
-
-<script 
-src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
-</script>
-
-
-<!-- JavaScript próprio -->
-
-
-<script src="{{ url_for('static', filename='js/script.js') }}"></script>
-
-
-
+    <header class="navbar">
+        <div class="container nav-content">
+            <a class="navbar-brand" href="{{ url_for('index') }}">EmpreendeTec</a>
+            <nav class="nav-links">
+                <a class="nav-link" href="{{ url_for('index') }}">Home</a>
+                <a class="nav-link" href="{{ url_for('produtos') }}">Produtos</a>
+                <a class="nav-link" href="{{ url_for('sobre') }}">Sobre</a>
+                {% if session.user_id %}
+                    <a class="nav-link" href="{{ url_for('painel') }}">Painel</a>
+                    <a class="nav-link" href="{{ url_for('logout') }}">Sair</a>
+                {% else %}
+                    <a class="nav-link" href="{{ url_for('login') }}">Entrar</a>
+                    <a class="nav-link" href="{{ url_for('cadastro') }}">Cadastrar</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-area">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>EmpreendeTec &copy; 2026 | Projeto de marketplace escolar</p>
+        </div>
+    </footer>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 </body>
-
 </html>

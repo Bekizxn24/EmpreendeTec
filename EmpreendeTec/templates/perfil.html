@@ -1,315 +1,48 @@
-{% extends "base.html" %}
-
-
-{% block titulo %}
-Perfil do Vendedor - EmpreendeTec
-{% endblock %}
-
-
-
-
-{% block conteudo %}
-
-
-
-<div class="container">
-
-
-
-{% if vendedor %}
-
-
-
-
-
-<!-- PERFIL -->
-
-<div class="card shadow perfil-card mb-5">
-
-
-<div class="card-body text-center p-5">
-
-
-
-<div class="perfil-avatar">
-
-
-<i class="bi bi-person-circle"></i>
-
-
-</div>
-
-
-
-
-<h1 class="mt-3">
-
-{{ vendedor.nome }}
-
-</h1>
-
-
-
-
-<h4 class="text-primary">
-
-🏪 {{ vendedor.loja }}
-
-</h4>
-
-
-
-
-<p class="text-muted">
-
-<i class="bi bi-people"></i>
-
-Turma: {{ vendedor.turma }}
-
-</p>
-
-
-
-
-<p>
-
-<i class="bi bi-envelope"></i>
-
-{{ vendedor.email }}
-
-</p>
-
-
-
-
-<p>
-
-<i class="bi bi-whatsapp"></i>
-
-{{ vendedor.telefone }}
-
-</p>
-
-
-
-<a
-
-href="https://wa.me/55{{ vendedor.telefone }}"
-
-target="_blank"
-
-class="btn btn-success">
-
-
-<i class="bi bi-whatsapp"></i>
-
-Entrar em contato
-
-
-</a>
-
-
-
-
-</div>
-
-
-</div>
-
-
-
-
-
-
-
-
-<!-- PRODUTOS -->
-
-
-
-<h2 class="mb-4">
-
-Produtos de {{ vendedor.nome }}
-
-</h2>
-
-
-
-
-
-<div class="row g-4">
-
-
-
-
-
-{% if produtos %}
-
-
-
-
-
-{% for produto in produtos %}
-
-
-
-
-
-<div class="col-md-4">
-
-
-
-<div class="card shadow produto-card h-100">
-
-
-
-
-
-<img
-
-src="{{ url_for('static', filename='uploads/' + produto.imagem) }}"
-
-class="card-img-top produto-img"
-
-alt="Produto">
-
-
-
-
-
-<div class="card-body">
-
-
-
-<h4>
-
-{{ produto.nome }}
-
-</h4>
-
-
-
-<p class="text-success fw-bold">
-
-R$ {{ produto.preco }}
-
-</p>
-
-
-
-
-<a
-
-href="/produto/{{ produto.id }}"
-
-class="btn btn-dark w-100">
-
-
-Ver produto
-
-
-</a>
-
-
-
-
-</div>
-
-
-
-
-</div>
-
-
-
-</div>
-
-
-
-
-
-{% endfor %}
-
-
-
-
-
-
-
-{% else %}
-
-
-
-<div class="text-center">
-
-
-<h4>
-
-Esse vendedor ainda não publicou produtos.
-
-</h4>
-
-
-</div>
-
-
-
-
-{% endif %}
-
-
-
-
-
-</div>
-
-
-
-
-
-
-{% else %}
-
-
-
-
-<div class="text-center">
-
-
-<h2>
-
-Vendedor não encontrado.
-
-</h2>
-
-
-
-<a href="/produtos"
-
-class="btn btn-primary">
-
-
-Voltar aos produtos
-
-
-</a>
-
-
-
-</div>
-
-
-
-
-
-{% endif %}
-
-
-
-
-
-</div>
-
-
-
+﻿{% extends 'base.html' %}
+{% block content %}
+<section class="profile-page">
+    <div class="profile-card">
+        <div class="profile-header">
+            {% if user.foto %}
+                <img class="profile-avatar" src="{{ url_for('uploaded_file', filename=user.foto) }}" alt="{{ user.nome }}">
+            {% else %}
+                <div class="profile-avatar placeholder-avatar">?</div>
+            {% endif %}
+            <div>
+                <h2>{{ user.nome }}</h2>
+                <p>{{ user.turma }}</p>
+                {% if user.loja %}
+                    <p><strong>Loja:</strong> {{ user.loja }}</p>
+                {% endif %}
+                <p><strong>WhatsApp:</strong> {{ user.telefone }}</p>
+                <p><strong>Produtos publicados:</strong> {{ total_ads }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="section">
+        <h3>Seus anúncios</h3>
+        <div class="grid cards-grid">
+            {% for product in products %}
+                <article class="card produto-card">
+                    <div class="card-image">
+                        {% if product.imagem %}
+                            <img src="{{ url_for('uploaded_file', filename=product.imagem) }}" alt="{{ product.nome }}" class="produto-img">
+                        {% else %}
+                            <div class="placeholder-img">Sem imagem</div>
+                        {% endif %}
+                    </div>
+                    <div class="card-body">
+                        <h3>{{ product.nome }}</h3>
+                        <p>{{ product.categoria }}</p>
+                        <p>R$ {{ '%.2f' | format(product.preco) }}</p>
+                        <a class="btn btn-sm" href="{{ url_for('editar', produto_id=product.id) }}">Editar</a>
+                    </div>
+                </article>
+            {% endfor %}
+            {% if not products %}
+                <p>Você ainda não publicou nenhum produto.</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
 {% endblock %}
